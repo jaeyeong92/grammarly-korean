@@ -1,0 +1,428 @@
+/* 전체 배경 */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #121212; /* 다크 톤 */
+  color: #f5f5f5;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+}
+
+/* 메인 컨테이너 */
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+/* 제목 */
+.app-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #f7f2e9;
+  margin-bottom: 20px;
+}
+
+/* 입력 텍스트 박스 */
+.input-box {
+  width: 100%;
+  height: 160px;
+  padding: 16px;
+  margin-top: 12px;
+  border: 1px solid #333;
+  background-color: #1e1e1e;
+  border-radius: 12px;
+  font-size: 1rem;
+  color: #f5f5f5;
+  resize: none;
+}
+
+/* 메인 분석 버튼 */
+.main-action-btn {
+  margin-top: 16px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  background: #f7f2e9;
+  color: #3a2f20;
+  font-size: 1rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  transition: background 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.main-action-btn:hover {
+  background: #efe5d3;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+/* 모달 오버레이 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+/* 모달 본체 */
+.analysis-modal {
+  width: 900px;
+  height: 560px;
+  background: #f7f2e9; /* 밝은 베이지톤 */
+  border-radius: 16px;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+/* 왼쪽 사이드 메뉴 */
+.side-menu {
+  width: 210px;
+  background: #f2e8d5;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 12px;
+  border-right: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* 사이드 버튼 (카드 스타일) */
+.side-button {
+  padding: 12px 10px;
+  background: #f7f2e9;
+  border-radius: 10px;
+  border: 1px solid #e5dcc7;
+  font-size: 0.92rem;
+  color: #3a2f20;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.side-button:hover {
+  background: #efe5d3;
+  border-color: #d8c9a7;
+}
+
+/* 선택된 버튼 */
+.side-button.active {
+  background: #fcefd9;
+  border-color: #d5b98a;
+  box-shadow: 0 0 0 2px rgba(213, 185, 138, 0.4);
+  color: #333;
+}
+
+/* 오른쪽 결과 영역 */
+.result-area {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+  background-color: #fffdf7;
+}
+
+.result-title {
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* 결과 박스 */
+.result-box {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  font-size: 0.95rem;
+  color: #222;
+  white-space: pre-wrap;
+}
+
+/* 모달 닫기 버튼 */
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 1.4rem;
+  background: none;
+  color: #666;
+  cursor: pointer;
+  border: none;
+}
+
+/* 감정 분석 도넛 섹션 */
+.emotion-chart-section {
+  margin-top: 24px;
+  padding: 18px;
+  background: #fffaf3;
+  border: 1px solid #efe5d3;
+  border-radius: 14px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* 차트 제목 */
+.emotion-chart-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #3a2f20;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+/* 차트 자체 */
+.emotion-chart-wrapper {
+  width: 260px;
+  margin: 0 auto;
+}
+
+.emotion-label-text {
+  margin-top: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #3a2f20;
+  text-align: center;
+}
+
+/* 감정 설명 */
+.emotion-explain-text {
+  margin-top: 14px;
+  font-size: 0.92rem;
+  color: #5c4b3b;
+  line-height: 1.55;
+  background: #fdf6e9;
+  border: 1px solid #e9ddc9;
+  padding: 14px 16px;
+  border-radius: 10px;
+  text-align: left;
+  white-space: pre-wrap;
+}
+
+/* 전체 grammar 섹션의 정렬 */
+.grammar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 공통 카드 스타일 */
+.grammar-card {
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: #ffffffcc;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e0dcd5;
+}
+
+/* 원본 문장 카드 (오류 강조용 톤) */
+.original-card {
+  background: #ffe6e6; /* 연한 핑크 */
+  border-color: #f2bcbc;
+}
+
+/* 교정된 문장 카드 (성공/완료 톤) */
+.corrected-card {
+  background: #e8f8f0; /* 민트색 */
+  border-color: #b8e6d1;
+}
+
+/* 수정 목록 카드 (중립적 톤) */
+.diff-list-card {
+  background: #faf6ef; /* 베이지 */
+  border-color: #e2ddd4;
+}
+
+.card-title {
+  font-size: 1.05rem;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.card-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* 수정 목록 스타일 */
+.diff-list {
+  margin: 0;
+  padding: 0 0 0 15px;
+}
+
+.diff-item {
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+}
+
+.wrong-text {
+  color: #d9534f;
+  font-weight: bold;
+}
+
+.correct-text {
+  color: #3c8d5e;
+  font-weight: bold;
+}
+
+.error-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.error-highlight {
+  background-color: #ffbebe;
+  border-radius: 4px;
+  padding: 2px 3px;
+}
+
+.bubble-trigger {
+  cursor: pointer;
+  margin-left: 4px;
+  font-size: 14px;
+}
+
+.bubble-popup {
+  position: absolute;
+  left: 0;
+  top: 26px;
+  background: #ffffff;
+  border: 1px solid #dcdcdc;
+  border-radius: 6px;
+  padding: 8px 10px;
+  width: 220px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  z-index: 10;
+  display: none;
+}
+
+/* hover 시 말풍선 표시 */
+.error-wrap:hover .bubble-popup {
+  display: block;
+}
+
+/* 요약 기능 전체 영역 */
+.summary-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 요약 카드 */
+.summary-card {
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: #ffffffcc;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e0dcd5;
+}
+
+/* 제목 */
+.summary-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-bottom: 12px;
+  color: #333;
+}
+
+/* 안내 문구 */
+.summary-guide {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 12px;
+}
+
+/* 요약 결과 박스 */
+.summary-result-box {
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: #fdf9f2;
+  border: 1px solid #e8e0c9;
+  font-size: 1rem;
+  color: #2d2b2b;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* =======================
+   ★ Tone Adjuster (Grammarly Style)
+   ======================= */
+
+.tone-panel {
+  margin-top: 16px;
+}
+
+.tone-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #3a2f20;
+  margin-bottom: 12px;
+}
+
+/* 톤 버튼 전체 박스 */
+.tone-button-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+/* 톤 버튼 스타일 (Grammarly 톤 칩 형태) */
+.tone-btn {
+  padding: 10px 18px;
+  border-radius: 22px;
+  border: 1px solid #d4c8b8;
+  background: #faf6ef;
+  color: #3a2f20;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-weight: 500;
+
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  transition: all 0.2s ease;
+
+  display: inline-flex;
+  align-items: center;
+}
+
+/* hover 효과 */
+.tone-btn:hover {
+  background: #f0e7db;
+  border-color: #c7b79e;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* 선택된 버튼 */
+.tone-btn.selected {
+  background: #fcefd9;
+  border-color: #d5b98a;
+  color: #3a2f20;
+  font-weight: 600;
+  box-shadow: 0 0 0 2px rgba(213, 185, 138, 0.45);
+  transform: translateY(-1px);
+}
+
+/* 톤 출력 결과 */
+.tone-result-box {
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e4dfd7;
+  font-size: 1rem;
+  color: #2f2f2f;
+  line-height: 1.6;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
